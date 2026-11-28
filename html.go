@@ -536,6 +536,11 @@ func stateIconSized(s *State, size int) string {
 		typ = s.Type
 	}
 	c := esc(color)
+	if luminance(color) > 0.85 {
+		// Very light colours, like Linear's default for Todo, would vanish
+		// on a light background.
+		c = "var(--fg3)"
+	}
 	var inner string
 	switch typ {
 	case "backlog":
