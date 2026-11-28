@@ -1,4 +1,4 @@
-# rex-linear-issue-viewer
+# Rex Linear
 
 Shows a Linear issue in a [Rex](https://www.superlogical.com/rex) pane.
 
@@ -8,13 +8,29 @@ Press <kbd>Option</kbd>+<kbd>Cmd</kbd>+<kbd>L</kbd> in Rex. You get a list of th
 
 The pane shows the issue's title, description, status, priority, assignee, labels, project, sub-issues, related issues, links and comments. You can't edit the issue here. Press <kbd>o</kbd> to open it in Linear.
 
+## Screenshots
+
+It uses your Rex theme's colours. With a light theme:
+
+![The same issue with a light theme](docs/light-theme.png)
+
+In a narrow pane, the properties move under the title:
+
+<img src="docs/narrow-pane.png" alt="The issue in a narrow pane" width="420">
+
+A sub-issue links back to its parent:
+
+![A sub-issue, with a link to its parent issue above the title](docs/sub-issue.png)
+
+The screenshots use made-up issues from `testdata/`.
+
 ## Install
 
 You need macOS, Go, the Xcode Command Line Tools and Rex.
 
 ```sh
-git clone https://github.com/danielarbabian/rex-linear-issue-viewer
-cd rex-linear-issue-viewer
+git clone https://github.com/danielarbabian/rex-linear
+cd rex-linear
 make install
 rex-linear auth
 ```
