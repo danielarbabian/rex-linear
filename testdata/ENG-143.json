@@ -1,0 +1,20 @@
+{
+  "identifier": "ENG-143",
+  "title": "Store each delivery attempt",
+  "url": "https://linear.app/example/issue/ENG-143/store-each-delivery-attempt",
+  "description": "Add a `webhook_attempts` table: delivery ID, attempt number, status code, duration and error.",
+  "priority": 3,
+  "priorityLabel": "Medium",
+  "branchName": "danielarbabian/eng-143-store-each-delivery-attempt",
+  "createdAt": "2026-11-20T09:20:00Z",
+  "updatedAt": "2026-11-26T11:00:00Z",
+  "state": {"name": "Done", "type": "completed", "color": "#5e6ad2"},
+  "assignee": {"name": "Daniel Arbabian", "displayName": "danielarbabian"},
+  "creator": {"name": "Daniel Arbabian", "displayName": "danielarbabian"},
+  "team": {"key": "ENG", "name": "Engineering", "color": "#5e6ad2"},
+  "project": {"name": "Reliable webhooks", "color": "#4cb782"},
+  "parent": {"identifier": "ENG-142", "title": "Retry failed webhook deliveries with backoff", "state": {"name": "In Progress", "type": "started", "color": "#f2c94c"}},
+  "labels": {"nodes": [{"name": "backend", "color": "#4ea7fc"}]},
+  "children": {"nodes": []}, "attachments": {"nodes": []}, "relations": {"nodes": []}, "inverseRelations": {"nodes": []},
+  "history": {"nodes": []}, "comments": {"nodes": []}
+}
