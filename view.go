@@ -976,20 +976,17 @@ func hyperlink(url, text string) string {
 }
 
 // linearMarkdown turns Linear's collapsible sections (+++ Title … +++) into
-// something glamour can show.
+// a bold title and their text, for glamour. Agent notes are left out.
 func linearMarkdown(src string) string {
-	lines := strings.Split(src, "\n")
-	for i, l := range lines {
-		t := strings.TrimSpace(l)
-		if strings.HasPrefix(t, "+++") {
-			if title := strings.TrimSpace(strings.TrimPrefix(t, "+++")); title != "" {
-				lines[i] = "**▸ " + title + "**"
-			} else {
-				lines[i] = ""
-			}
+	var parts []string
+	for _, sec := range splitSections(src) {
+		if sec.collapsible && sec.title != "" {
+			parts = append(parts, "**"+sec.title+"**\n\n"+sec.body)
+		} else {
+			parts = append(parts, sec.body)
 		}
 	}
-	return strings.Join(lines, "\n")
+	return strings.Join(parts, "\n\n")
 }
 
 func ago(t time.Time) string {

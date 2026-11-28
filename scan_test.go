@@ -2,6 +2,7 @@ package main
 
 import (
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -29,5 +30,17 @@ func TestNormalizeID(t *testing.T) {
 		if got := normalizeID(in); got != want {
 			t.Errorf("normalizeID(%q) = %q, want %q", in, got, want)
 		}
+	}
+}
+
+func TestSplitSectionsDropsAgentNotes(t *testing.T) {
+	src := "Intro\n\n+++ Agent notes\n\nfor agents\n\n+++\n\n+++ Details\n\nfor people\n\n+++\n\nOutro"
+	var got []string
+	for _, s := range splitSections(src) {
+		got = append(got, s.title+"|"+strings.TrimSpace(s.body))
+	}
+	want := []string{"|Intro", "Details|for people", "|Outro"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %q, want %q", got, want)
 	}
 }

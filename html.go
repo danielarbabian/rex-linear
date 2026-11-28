@@ -329,36 +329,59 @@ func (r *pageRenderer) comment(c Comment) string {
 
 // ---- markdown ----
 
-// markdown renders Linear's markdown. Collapsible sections (+++ Title … +++)
-// become <details>, links to issues and bare IDs become issue links.
-func (r *pageRenderer) markdown(src string) string {
-	var out strings.Builder
+// mdSection is part of an issue's markdown: plain text, or one of Linear's
+// collapsible sections, written as +++ Title … +++.
+type mdSection struct {
+	title       string
+	body        string
+	collapsible bool
+}
+
+// splitSections splits markdown into its collapsible sections and the text
+// between them. Sections titled "Agent notes" are left out: they hold notes
+// for coding agents, not for people reading the issue.
+func splitSections(src string) []mdSection {
+	var out []mdSection
 	var buf []string
-	title, open := "", false
+	cur := mdSection{}
 	flush := func() {
-		var b bytes.Buffer
-		_ = md.Convert([]byte(strings.Join(buf, "\n")), &b)
-		h := b.String()
-		if open {
-			h = `<details><summary>` + esc(title) + `</summary>` + h + `</details>`
+		cur.body = strings.Join(buf, "\n")
+		if strings.TrimSpace(cur.body) != "" && !(cur.collapsible && strings.EqualFold(strings.TrimSpace(cur.title), "agent notes")) {
+			out = append(out, cur)
 		}
-		out.WriteString(h)
 		buf = nil
 	}
 	for _, l := range strings.Split(src, "\n") {
 		t := strings.TrimSpace(l)
 		if strings.HasPrefix(t, "+++") {
 			flush()
-			if name := strings.TrimSpace(strings.TrimPrefix(t, "+++")); name != "" || !open {
-				title, open = name, true
+			if name := strings.TrimSpace(strings.TrimPrefix(t, "+++")); name != "" || !cur.collapsible {
+				cur = mdSection{title: name, collapsible: true}
 			} else {
-				open = false
+				cur = mdSection{}
 			}
 			continue
 		}
 		buf = append(buf, l)
 	}
 	flush()
+	return out
+}
+
+// markdown renders Linear's markdown. A page can't be clicked open, so
+// collapsible sections are shown open. Links to issues and bare IDs become
+// issue links.
+func (r *pageRenderer) markdown(src string) string {
+	var out strings.Builder
+	for _, sec := range splitSections(src) {
+		var b bytes.Buffer
+		_ = md.Convert([]byte(sec.body), &b)
+		if sec.collapsible {
+			out.WriteString(`<details open><summary>` + esc(sec.title) + `</summary>` + b.String() + `</details>`)
+		} else {
+			out.WriteString(b.String())
+		}
+	}
 	return r.linkIssues(out.String())
 }
 
