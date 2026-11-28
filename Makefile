@@ -19,7 +19,7 @@ install: all
 	install -m 644 rex/linear.lua $(REX_CONFIG_DIR)/linear.lua
 	@touch $(REX_CONFIG_DIR)/init.lua
 	@grep -q 'require("linear")' $(REX_CONFIG_DIR)/init.lua || \
-		printf '\n-- Linear issues in panes: github.com/danielarbabian/rex-linear\nrequire("linear")\n' >> $(REX_CONFIG_DIR)/init.lua
+		printf '\n-- Linear issues in panes: github.com/danielarbabian/rex-linear-issue-viewer\nrequire("linear")\n' >> $(REX_CONFIG_DIR)/init.lua
 	rex config reload
 
 uninstall:
