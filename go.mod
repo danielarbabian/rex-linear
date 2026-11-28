@@ -1,4 +1,4 @@
-module github.com/danielarbabian/rex-linear-issue-viewer
+module github.com/danielarbabian/rex-linear
 
 go 1.27.2
 
